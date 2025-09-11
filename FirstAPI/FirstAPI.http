@@ -19,4 +19,15 @@ Content-Type:application/json
    "title": "New Book",
    "author": "Tri",
    "yearPublished": 2024
- }
+}
+###
+PUT {{rootURL}}/api/books/5
+Content-Type:application/json
+{
+   "id": 5,
+   "title": "Updated Book Title",
+   "author": "Updated Author",
+   "yearPublished": 2023
+}
+###
+DELETE{{rootURL}}/api/books/4
