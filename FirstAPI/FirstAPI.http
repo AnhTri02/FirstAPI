@@ -30,4 +30,4 @@ Content-Type:application/json
    "yearPublished": 2023
 }
 ###
-DELETE{{rootURL}}/api/books/4
+DELETE {{rootURL}}/api/books/4
