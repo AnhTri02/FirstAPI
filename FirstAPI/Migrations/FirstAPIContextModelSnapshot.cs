@@ -43,6 +43,50 @@ namespace FirstAPI.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Books");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Author = "Chugong",
+                            Title = "Solo Leveling",
+                            YearPublished = 2016
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Author = "Asian",
+                            Title = "Kimetsu No Yaiba",
+                            YearPublished = 2019
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Author = "Oda",
+                            Title = "One Piece",
+                            YearPublished = 1997
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Author = "Kishimoto",
+                            Title = "Naruto",
+                            YearPublished = 1999
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Author = "Isayama",
+                            Title = "Attack On Titan",
+                            YearPublished = 2009
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Author = "Kubo",
+                            Title = "Bleach",
+                            YearPublished = 2001
+                        });
                 });
 #pragma warning restore 612, 618
         }
