@@ -79,43 +79,46 @@ namespace FirstAPI.Controllers
             return Ok(book);
 
         }
-        //[HttpPost]
-        //public ActionResult<Book> AddBook(Book newBook)
-        //{
-        //    if (newBook == null)
-        //    {
-        //        return BadRequest();
+        [HttpPost]
+        public async Task<ActionResult<Book>> AddBook(Book newBook)
+        {
+            if (newBook == null)
+            {
+                return BadRequest();
 
-        //    }
-        //    books.Add(newBook);
-        //    return CreatedAtAction(nameof(GetBookById), new { id = newBook.Id }, newBook);
-        //}
-        //[HttpPut("{id}")]
-        //public IActionResult UpdateBook(int id, Book updatedBook)
-        //{
-        //    var existingBook = books.FirstOrDefault(b => b.Id == id);
-        //    if (existingBook == null)
-        //    {
-        //        return NotFound();
-        //    }
-        //    existingBook.Id = updatedBook.Id;
-        //    existingBook.Title = updatedBook.Title;
-        //    existingBook.Author = updatedBook.Author;
-        //    existingBook.YearPublished = updatedBook.YearPublished;
+            }
+            _context.Books.Add(newBook);
+            await _context.SaveChangesAsync();
+            return CreatedAtAction(nameof(GetBookById), new { id = newBook.Id }, newBook);
+        }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateBook(int id, Book updatedBook)
+        {
+            var existingBook = await _context.Books.FindAsync(id);
+            if (existingBook == null)
+            {
+                return NotFound();
+            }
+            existingBook.Id = updatedBook.Id;
+            existingBook.Title = updatedBook.Title;
+            existingBook.Author = updatedBook.Author;
+            existingBook.YearPublished = updatedBook.YearPublished;
 
-        //    return NoContent();
-        //}
-        //[HttpDelete("{id}")]
-        //public IActionResult DeleteBook(int id)
-        //{
-        //    var existingBook = books.FirstOrDefault(b => b.Id == id);
-        //    if (existingBook == null)
-        //    {
-        //        return NotFound();
-        //    }
-        //    books.Remove(existingBook);
-        //    return NoContent();
-        //}
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteBook(int id)
+        {
+            var existingBook = await _context.Books.FindAsync(id);
+            if (existingBook == null)
+            {
+                return NotFound();
+            }
+            _context.Books.Remove(existingBook);
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
 
     }
 }

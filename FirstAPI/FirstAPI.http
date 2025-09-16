@@ -15,7 +15,6 @@ Accept: application/json
 POST {{rootURL}}/api/books
 Content-Type:application/json
 {
-   "id":6,
    "title": "New Book",
    "author": "Tri",
    "yearPublished": 2024
@@ -27,7 +26,7 @@ Content-Type:application/json
    "id": 5,
    "title": "Updated Book Title",
    "author": "Updated Author",
-   "yearPublished": 2023
+   "yearPublished": 2021
 }
 ###
-DELETE {{rootURL}}/api/books/4
+DELETE {{rootURL}}/api/books/8
