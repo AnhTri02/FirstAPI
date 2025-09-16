@@ -45,6 +45,13 @@ namespace FirstAPI.Controllers
                 Title = "Attack On Titan",
                 Author = "Isayama",
                 YearPublished = 2009
+            },
+            new Book
+            {
+                Id = 6,
+                Title = "Bleach",
+                Author = "Kubo",
+                YearPublished = 2001
             }
         };
         [HttpGet]
